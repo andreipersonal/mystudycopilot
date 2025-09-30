@@ -1,9 +1,14 @@
-import bundleAnalyzer from '@next/bundle-analyzer';
-import { withSentryConfig } from '@sentry/nextjs';
+// Conditional import for bundle analyzer only when needed
+const withBundleAnalyzer = process.env.ANALYZE === 'true' 
+  ? (await import('@next/bundle-analyzer')).default({
+      enabled: true,
+    })
+  : (config) => config;
 
-const withBundleAnalyzer = bundleAnalyzer({
-  enabled: process.env.ANALYZE === 'true',
-});
+// Conditional import for Sentry
+const withSentryConfig = process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+  ? (await import('@sentry/nextjs')).withSentryConfig
+  : (config) => config;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -87,7 +92,7 @@ const nextConfig = {
 // Wrap with Sentry configuration
 export default withSentryConfig(
   withBundleAnalyzer(nextConfig),
-  {
+  process.env.SENTRY_ORG && process.env.SENTRY_PROJECT ? {
     // For all available options, see:
     // https://github.com/getsentry/sentry-webpack-plugin#options
 
@@ -107,5 +112,5 @@ export default withSentryConfig(
     
     // Enables automatic instrumentation of Vercel Cron Monitors.
     automaticVercelMonitors: true,
-  }
+  } : {}
 );
