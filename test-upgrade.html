@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrade Flow Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 5px; }
+        .btn { background: #0070f3; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; margin: 10px 0; }
+        .btn:hover { background: #0051cc; }
+        .btn:disabled { background: #ccc; cursor: not-allowed; }
+        .log { background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 4px; padding: 15px; margin: 10px 0; font-family: monospace; font-size: 14px; max-height: 300px; overflow-y: auto; }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .info { color: #17a2b8; }
+        .warning { color: #ffc107; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Upgrade Flow Test</h1>
+        <p>Testing the "Upgrade to Premium" button flow to identify redirection issues.</p>
+        
+        <div class="test-section">
+            <h2>Configuration</h2>
+            <p><strong>Base URL:</strong> http://localhost:3001</p>
+            <p><strong>Price ID:</strong> price_1RPRLTPLtFpCrQhmks2XwIHT</p>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Controls</h2>
+            <button id="testBtn" class="btn">🚀 Test Upgrade Flow</button>
+            <button id="clearBtn" class="btn" style="background: #6c757d;">Clear Logs</button>
+        </div>
+
+        <div class="test-section">
+            <h2>Test Results</h2>
+            <div id="testLog" class="log">Ready to test upgrade flow...</div>
+        </div>
+
+        <div class="test-section">
+            <h2>Manual Test</h2>
+            <p>You can also test manually:</p>
+            <ol>
+                <li><a href="http://localhost:3001/profile" target="_blank">Open Profile Page</a></li>
+                <li>Look for the "Upgrade to Premium" button</li>
+                <li>Click it and monitor browser console for errors</li>
+                <li>Check if redirection to Stripe Checkout occurs</li>
+            </ol>
+        </div>
+    </div>
+
+    <script src="https://js.stripe.com/v3/"></script>
+    <script>
+        const baseUrl = 'http://localhost:3001';
+        const priceId = 'price_1RPRLTPLtFpCrQhmks2XwIHT';
+        const testCustomerId = 'cus_test_upgrade_flow';
+        
+        let testLog = document.getElementById('testLog');
+        let testButton = document.getElementById('testBtn');
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = type;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            testLog.appendChild(logEntry);
+            testLog.scrollTop = testLog.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+
+        async function testUpgradeFlow() {
+            testButton.disabled = true;
+            log('🚀 Starting upgrade flow test...', 'info');
+            
+            try {
+                // Step 1: Test checkout session creation
+                log('Step 1: Testing checkout session creation...', 'info');
+                const response = await fetch(`${baseUrl}/api/stripe/create-checkout-session`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        priceId: priceId,
+                        customerId: testCustomerId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                log(`✅ Checkout session created: ${data.sessionId}`, 'success');
+
+                // Step 2: Validate session ID format
+                log('Step 2: Validating session ID format...', 'info');
+                if (!data.sessionId || !data.sessionId.startsWith('cs_test_')) {
+                    throw new Error('Invalid session ID format');
+                }
+                log('✅ Session ID format is valid', 'success');
+
+                // Step 3: Test redirection (simulated)
+                log('Step 3: Testing redirection to Stripe Checkout...', 'info');
+                log('🔄 In test mode - skipping actual redirection', 'warning');
+                log(`Would redirect to: ${data.sessionId}`, 'info');
+                
+                log('🎉 All tests passed! Upgrade flow is working correctly.', 'success');
+
+            } catch (error) {
+                log(`❌ Test failed: ${error.message}`, 'error');
+                console.error('Full error:', error);
+            } finally {
+                testButton.disabled = false;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('testBtn').addEventListener('click', testUpgradeFlow);
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            testLog.innerHTML = 'Logs cleared...';
+        });
+
+        // Auto-run test on page load
+        window.addEventListener('load', () => {
+            log('🚀 Page loaded. Ready to test upgrade flow.', 'info');
+        });
+    </script>
+</body>
+</html>

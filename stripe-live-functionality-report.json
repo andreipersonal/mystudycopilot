@@ -1,0 +1,74 @@
+{
+  "timestamp": "2025-08-25T09:58:05.416Z",
+  "tests": [
+    {
+      "name": "Development Server",
+      "status": "failed",
+      "details": "Server responded with status 404",
+      "recommendation": "Check if the development server is running properly",
+      "timestamp": "2025-08-25T09:58:06.822Z"
+    },
+    {
+      "name": "Stripe Price IDs",
+      "status": "passed",
+      "details": "Found 2 price IDs: price_1RPRLTPLtFpCrQhmks2XwIHT, price_1RPRJtPLtFpCrQhmJxXxVBAj",
+      "recommendation": "",
+      "timestamp": "2025-08-25T09:58:06.823Z"
+    },
+    {
+      "name": "Stripe API Keys",
+      "status": "passed",
+      "details": "Both publishable and secret keys are configured",
+      "recommendation": "",
+      "timestamp": "2025-08-25T09:58:06.824Z"
+    },
+    {
+      "name": "Component: Auth Context Subscription Management",
+      "status": "passed",
+      "details": "All required patterns found: updateSubscription, subscription_tier",
+      "recommendation": "",
+      "timestamp": "2025-08-25T09:58:06.825Z"
+    },
+    {
+      "name": "Component: Subscription Manager Component",
+      "status": "passed",
+      "details": "All required patterns found: handleUpgrade, subscription",
+      "recommendation": "",
+      "timestamp": "2025-08-25T09:58:06.825Z"
+    },
+    {
+      "name": "Component: Profile Page Billing Integration",
+      "status": "passed",
+      "details": "All required patterns found: handleManageBilling, stripeData",
+      "recommendation": "",
+      "timestamp": "2025-08-25T09:58:06.826Z"
+    },
+    {
+      "name": "Database Integration",
+      "status": "warning",
+      "details": "Database update logic may be incomplete",
+      "recommendation": "Ensure subscription updates are properly saved to database",
+      "timestamp": "2025-08-25T09:58:06.827Z"
+    },
+    {
+      "name": "Stripe Endpoints",
+      "status": "failed",
+      "details": "Skipped due to server not running",
+      "recommendation": "Start the development server to test endpoints",
+      "timestamp": "2025-08-25T09:58:06.827Z"
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 5,
+    "failed": 2,
+    "warnings": 0,
+    "warning": null
+  },
+  "overallStatus": {
+    "status": "NEEDS IMPROVEMENT",
+    "successRate": "62.5",
+    "recommendation": "Several functionality issues need to be resolved",
+    "details": "5 passed, 2 failed, 0 warnings out of 8 tests"
+  }
+}

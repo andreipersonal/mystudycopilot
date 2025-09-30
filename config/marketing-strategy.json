@@ -1,0 +1,192 @@
+{
+  "targetAudiences": {
+    "primary": {
+      "name": "College Students",
+      "demographics": {
+        "age": "18-25",
+        "education": "Undergraduate/Graduate",
+        "income": "Low to moderate",
+        "techSavvy": "High"
+      },
+      "painPoints": [
+        "Overwhelming study materials",
+        "Time management challenges",
+        "Expensive tutoring",
+        "Lack of personalized learning"
+      ],
+      "channels": [
+        "Social media (TikTok, Instagram, Twitter)",
+        "University partnerships",
+        "Student forums and communities",
+        "Campus ambassadors"
+      ],
+      "messaging": "AI-powered study companion that makes learning efficient and affordable"
+    },
+    "secondary": {
+      "name": "Educators and Tutors",
+      "demographics": {
+        "age": "25-45",
+        "education": "Bachelor's or higher",
+        "income": "Moderate to high",
+        "techSavvy": "Moderate to high"
+      },
+      "painPoints": [
+        "Time-consuming lesson planning",
+        "Difficulty tracking student progress",
+        "Limited personalization tools",
+        "Administrative overhead"
+      ],
+      "channels": [
+        "Educational conferences",
+        "LinkedIn and professional networks",
+        "Education technology publications",
+        "Referral programs"
+      ],
+      "messaging": "Enhance your teaching with AI-powered tools and insights"
+    },
+    "tertiary": {
+      "name": "Educational Institutions",
+      "demographics": {
+        "type": "Schools, colleges, universities",
+        "size": "500+ students",
+        "budget": "Moderate to high",
+        "decisionMakers": "IT directors, academic administrators"
+      },
+      "painPoints": [
+        "Student retention and success",
+        "Scalable learning solutions",
+        "Budget constraints",
+        "Technology integration challenges"
+      ],
+      "channels": [
+        "Direct sales",
+        "Educational trade shows",
+        "Pilot programs",
+        "Case studies and whitepapers"
+      ],
+      "messaging": "Improve student outcomes and institutional efficiency with AI"
+    }
+  },
+  "acquisitionChannels": {
+    "organic": {
+      "seo": {
+        "priority": "High",
+        "budget": "$2,000/month",
+        "tactics": [
+          "Content marketing (study guides, tips)",
+          "Educational blog posts",
+          "Keyword optimization",
+          "Local SEO for universities"
+        ],
+        "expectedROI": "300-500%"
+      },
+      "contentMarketing": {
+        "priority": "High",
+        "budget": "$3,000/month",
+        "tactics": [
+          "Educational YouTube videos",
+          "Study tips and guides",
+          "Student success stories",
+          "Free resources and templates"
+        ],
+        "expectedROI": "200-400%"
+      },
+      "socialMedia": {
+        "priority": "Medium",
+        "budget": "$1,500/month",
+        "tactics": [
+          "TikTok study tips",
+          "Instagram study aesthetics",
+          "Twitter educational threads",
+          "LinkedIn thought leadership"
+        ],
+        "expectedROI": "150-300%"
+      }
+    },
+    "paid": {
+      "googleAds": {
+        "priority": "High",
+        "budget": "$5,000/month",
+        "tactics": [
+          "Search ads for study-related keywords",
+          "Display ads on educational sites",
+          "YouTube ads targeting students",
+          "Remarketing campaigns"
+        ],
+        "expectedROI": "200-400%"
+      },
+      "socialAds": {
+        "priority": "Medium",
+        "budget": "$3,000/month",
+        "tactics": [
+          "Facebook/Instagram ads",
+          "TikTok advertising",
+          "LinkedIn sponsored content",
+          "Snapchat campus targeting"
+        ],
+        "expectedROI": "150-250%"
+      },
+      "partnerships": {
+        "priority": "High",
+        "budget": "$2,000/month",
+        "tactics": [
+          "University partnerships",
+          "Student organization sponsorships",
+          "Influencer collaborations",
+          "Affiliate programs"
+        ],
+        "expectedROI": "300-600%"
+      }
+    }
+  },
+  "launchStrategy": {
+    "prelaunch": {
+      "duration": "2 months",
+      "activities": [
+        "Build email waitlist",
+        "Create social media presence",
+        "Develop content library",
+        "Establish university partnerships",
+        "Beta testing with select users"
+      ],
+      "goals": {
+        "emailSignups": 1000,
+        "socialFollowers": 500,
+        "betaUsers": 100,
+        "partnerships": 3
+      }
+    },
+    "launch": {
+      "duration": "1 month",
+      "activities": [
+        "Product Hunt launch",
+        "Press release distribution",
+        "Influencer outreach",
+        "Paid advertising campaigns",
+        "University campus events"
+      ],
+      "goals": {
+        "newUsers": 2000,
+        "paidConversions": 100,
+        "mediaPickup": 10,
+        "socialMentions": 500
+      }
+    },
+    "postlaunch": {
+      "duration": "Ongoing",
+      "activities": [
+        "User feedback collection",
+        "Feature iteration",
+        "Expansion marketing",
+        "Referral program launch",
+        "Case study development"
+      ],
+      "goals": {
+        "monthlyGrowth": "20%",
+        "churnReduction": "50%",
+        "nps": "70+",
+        "referralRate": "15%"
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "timestamp": "2025-09-28T20:19:39.007Z",
+  "userStatus": {
+    "planBadgeText": "",
+    "hasUpgradeSection": false,
+    "planCardsCount": 0,
+    "currentPlanName": "",
+    "isFreeUser": false
+  },
+  "tests": {
+    "Dashboard Page Load": {
+      "status": "WARN",
+      "message": "Page loaded but may not be dashboard (28902ms). URL: http://localhost:3000/auth"
+    },
+    "Billing Portal Access": {
+      "status": "WARN",
+      "message": "Billing portal button not found (may be hidden for current user state)"
+    },
+    "Upgrade Section Visibility": {
+      "status": "PASS",
+      "message": "Upgrade section correctly hidden for subscribed user"
+    },
+    "TrialStatus Component": {
+      "status": "INFO",
+      "message": "TrialStatus component not visible (normal for non-trial users)"
+    },
+    "Performance Metrics": {
+      "status": "WARN",
+      "message": "Performance: FCP 2672ms, Load 0ms",
+      "details": {
+        "domContentLoaded": 0.19999998807907104,
+        "loadComplete": 0,
+        "firstPaint": 2672,
+        "firstContentfulPaint": 2672
+      }
+    },
+    "Analytics Integration": {
+      "status": "INFO",
+      "message": "No analytics integration detected"
+    }
+  },
+  "performance": {
+    "pageLoadTime": 28902,
+    "domContentLoaded": 0.19999998807907104,
+    "loadComplete": 0,
+    "firstPaint": 2672,
+    "firstContentfulPaint": 2672
+  },
+  "errors": [
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: Error while trying to use the following icon from the Manifest: http://localhost:3000/logo.svg (Download error or resource isn't a valid image)",
+    "Console Error: Failed to load resource: net::ERR_FAILED",
+    "Console Error: Failed to load resource: the server responded with a status of 400 ()",
+    "Console Error: AuthProvider: Supabase Login error: JSHandle@error",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: Failed to load resource: net::ERR_FAILED",
+    "Console Error: Failed to initialize Stripe: JSHandle@error",
+    "Console Error: Error while trying to use the following icon from the Manifest: http://localhost:3000/logo.svg (Download error or resource isn't a valid image)"
+  ]
+}

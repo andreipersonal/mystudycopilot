@@ -1,0 +1,50 @@
+{
+  "domain": "learncopilot.com",
+  "platform": "vercel",
+  "timestamp": "2025-09-30T20:51:17.197Z",
+  "dns": {
+    "totalRecords": 4,
+    "propagatedRecords": 1,
+    "records": [
+      {
+        "type": "A",
+        "name": "learncopilot.com",
+        "expected": "76.76.19.19",
+        "resolved": false
+      },
+      {
+        "type": "CNAME",
+        "name": "www.learncopilot.com",
+        "expected": "cname.vercel-dns.com",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "learncopilot.com",
+        "expected": "v=spf1 include:_spf.google.com ~all",
+        "resolved": true
+      },
+      {
+        "type": "TXT",
+        "name": "_dmarc.learncopilot.com",
+        "expected": "v=DMARC1; p=quarantine; rua=mailto:dmarc@learncopilot.com",
+        "resolved": false
+      }
+    ]
+  },
+  "ssl": {
+    "valid": false,
+    "checked": true
+  },
+  "errors": [
+    "SSL certificate check failed: Request timeout",
+    "Domain setup failed: Command failed: vercel --version\n'vercel' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+  ],
+  "warnings": [
+    "Domain may not be registered or not responding",
+    "A record not matching: expected 76.76.19.19, got 52.44.244.98, 54.165.131.183",
+    "CNAME record not matching: expected cname.vercel-dns.com, got comingsoon.namebright.com",
+    "TXT record not found or not matching"
+  ],
+  "status": "NEEDS_ATTENTION"
+}

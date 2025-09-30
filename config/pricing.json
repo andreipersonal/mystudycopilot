@@ -1,0 +1,105 @@
+{
+  "freemium": {
+    "name": "Free",
+    "price": 0,
+    "currency": "USD",
+    "interval": "month",
+    "features": [
+      "5 AI conversations per day",
+      "Basic study tools",
+      "Community support",
+      "Limited file uploads (10MB)",
+      "Basic analytics"
+    ],
+    "limitations": {
+      "aiConversationsPerDay": 5,
+      "fileUploadSizeMB": 10,
+      "storageGB": 1,
+      "prioritySupport": false,
+      "advancedFeatures": false
+    },
+    "target": "Students trying the platform",
+    "conversionGoal": "Upgrade to paid plans"
+  },
+  "student": {
+    "name": "Student",
+    "price": 9.99,
+    "currency": "USD",
+    "interval": "month",
+    "annualDiscount": 0.2,
+    "features": [
+      "Unlimited AI conversations",
+      "Advanced study tools",
+      "Priority support",
+      "File uploads up to 100MB",
+      "Advanced analytics",
+      "Study group collaboration",
+      "Export capabilities"
+    ],
+    "limitations": {
+      "aiConversationsPerDay": -1,
+      "fileUploadSizeMB": 100,
+      "storageGB": 10,
+      "prioritySupport": true,
+      "advancedFeatures": true,
+      "collaborators": 5
+    },
+    "target": "Individual students",
+    "conversionGoal": "Primary revenue driver"
+  },
+  "pro": {
+    "name": "Pro",
+    "price": 19.99,
+    "currency": "USD",
+    "interval": "month",
+    "annualDiscount": 0.25,
+    "features": [
+      "Everything in Student",
+      "Advanced AI models",
+      "Custom study plans",
+      "API access",
+      "White-label options",
+      "Advanced integrations",
+      "Custom branding",
+      "Unlimited storage"
+    ],
+    "limitations": {
+      "aiConversationsPerDay": -1,
+      "fileUploadSizeMB": 500,
+      "storageGB": -1,
+      "prioritySupport": true,
+      "advancedFeatures": true,
+      "collaborators": 25,
+      "apiAccess": true,
+      "customBranding": true
+    },
+    "target": "Power users and tutors",
+    "conversionGoal": "High-value customers"
+  },
+  "institution": {
+    "name": "Institution",
+    "price": 99.99,
+    "currency": "USD",
+    "interval": "month",
+    "customPricing": true,
+    "features": [
+      "Everything in Pro",
+      "Unlimited users",
+      "Advanced admin controls",
+      "SSO integration",
+      "Custom deployment",
+      "Dedicated support",
+      "Training and onboarding",
+      "Custom integrations"
+    ],
+    "limitations": {
+      "users": -1,
+      "prioritySupport": true,
+      "dedicatedSupport": true,
+      "ssoIntegration": true,
+      "customDeployment": true
+    },
+    "target": "Schools and universities",
+    "conversionGoal": "Enterprise revenue"
+  }
+}

@@ -1,0 +1,152 @@
+:root {
+  --folder-color: #00d8ff; /* Default Tiffany Blue - will be overridden by props */
+  --folder-back-color: #4785ff;
+  --paper-1: #e6e6e6;
+  --paper-2: #f2f2f2;
+  --paper-3: #ffffff;
+}
+
+.folder {
+  transition: all 0.2s ease-in; /* Removed filter transition */
+  /* filter: drop-shadow(0 0 3px var(--folder-color)) drop-shadow(0 0 6px var(--folder-color)); */ /* Removed drop-shadow */
+  cursor: pointer;
+  /* Removed animation property */
+}
+
+.folder:not(.folder--click):hover {
+  transform: translateY(-8px);
+  /* filter: drop-shadow(0 0 5px var(--folder-color)) drop-shadow(0 0 10px var(--folder-color)); */ /* Removed enhanced drop-shadow on hover */
+  /* Removed box-shadow */
+}
+
+.folder:not(.folder--click):hover .paper {
+  transform: translate(-50%, 0%);
+}
+
+.folder:not(.folder--click):hover .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder:not(.folder--click):hover .right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder.open {
+  transform: translateY(-8px);
+}
+
+.folder.open .paper:nth-child(1) {
+  transform: translate(calc(-120% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(-15deg); /* Apply magnet effect */
+}
+
+.folder.open .paper:nth-child(1):hover {
+  transform: translate(calc(-120% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(-15deg) scale(1.1); /* Apply magnet effect */
+}
+
+.folder.open .paper:nth-child(2) {
+  transform: translate(calc(10% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(15deg); /* Apply magnet effect */
+  height: 80%;
+}
+
+.folder.open .paper:nth-child(2):hover {
+  transform: translate(calc(10% + var(--magnet-x, 0px)), calc(-70% + var(--magnet-y, 0px))) rotateZ(15deg) scale(1.1); /* Apply magnet effect */
+}
+
+.folder.open .paper:nth-child(3) {
+  transform: translate(calc(-50% + var(--magnet-x, 0px)), calc(-100% + var(--magnet-y, 0px))) rotateZ(5deg); /* Apply magnet effect */
+  height: 80%;
+}
+
+.folder.open .paper:nth-child(3):hover {
+  transform: translate(calc(-50% + var(--magnet-x, 0px)), calc(-100% + var(--magnet-y, 0px))) rotateZ(5deg) scale(1.1); /* Apply magnet effect */
+}
+
+.folder.open .folder__front {
+  transform: skew(15deg) scaleY(0.6);
+}
+
+.folder.open .right {
+  transform: skew(-15deg) scaleY(0.6);
+}
+
+.folder__back {
+  position: relative; /* Needed for pseudo-element positioning */
+  width: 100px;
+  height: 80px;
+  background: var(--folder-back-color);
+  border-radius: 0px 10px 10px 10px;
+  backface-visibility: hidden; /* Attempt to fix rendering artifacts */
+  -webkit-backface-visibility: hidden; /* Safari */
+}
+
+.folder__back::after {
+  position: absolute;
+  z-index: 0;
+  bottom: 98%;
+  left: 0;
+  content: "";
+  width: 30px;
+  height: 10px;
+  background: var(--folder-back-color);
+  border-radius: 5px 5px 0 0;
+}
+
+/* Neon glow using pseudo-element */
+.folder__back::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit; /* Match folder shape */
+  box-shadow: 0 0 8px 2px var(--folder-color), 0 0 15px 4px var(--folder-color);
+  opacity: 0.6; /* Adjust opacity for desired glow intensity */
+  z-index: -1; /* Position behind the folder */
+  transition: opacity 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.folder:hover .folder__back::before {
+  opacity: 0.8; /* Enhance glow on hover */
+   box-shadow: 0 0 12px 3px var(--folder-color), 0 0 20px 6px var(--folder-color);
+}
+
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 10%;
+  left: 50%;
+  transform: translate(-50%, 10%);
+  width: 70%;
+  height: 80%;
+  background: var(--paper-1);
+  border-radius: 10px;
+  transition: all 0.3s ease-in-out, transform 0.1s linear; /* Combined transitions */
+}
+
+.paper:nth-child(2) {
+  background: var(--paper-2);
+  width: 80%;
+  height: 70%;
+}
+
+.paper:nth-child(3) {
+  background: var(--paper-3);
+  width: 90%;
+  height: 60%;
+}
+
+.folder__front {
+  position: absolute;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background: var(--folder-color); /* Ensure front uses the variable */
+  border-radius: 5px 10px 10px 10px;
+  transform-origin: bottom;
+  transition: all 0.3s ease-in-out;
+  backface-visibility: hidden; /* Attempt to fix rendering artifacts */
+  -webkit-backface-visibility: hidden; /* Safari */
+}
+
+/* Removed neonPulse animation */

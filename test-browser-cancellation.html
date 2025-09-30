@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancellation Flow Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .log {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Payment Cancellation Flow Test</h1>
+    <p>This test simulates the user experience when cancelling a Stripe payment to identify the "Service Unavailable" error.</p>
+
+    <div class="test-section">
+        <h2>🎯 Test Scenarios</h2>
+        <button onclick="testDashboardAccess()">Test Dashboard Access</button>
+        <button onclick="testUpgradeFlow()">Test Upgrade Flow</button>
+        <button onclick="testCancellationUrls()">Test Cancellation URLs</button>
+        <button onclick="testErrorScenarios()">Test Error Scenarios</button>
+        <button onclick="runAllTests()">Run All Tests</button>
+        <button onclick="clearLog()">Clear Log</button>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Test Results</h2>
+        <div id="results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📝 Test Log</h2>
+        <div id="log" class="log"></div>
+    </div>
+
+    <script>
+        const baseUrl = 'http://localhost:3000';
+        let testResults = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logElement = document.getElementById('log');
+            logElement.textContent += `[${timestamp}] ${message}\n`;
+            logElement.scrollTop = logElement.scrollHeight;
+            console.log(message);
+        }
+
+        function addResult(test, status, message, details = '') {
+            testResults.push({ test, status, message, details });
+            updateResults();
+        }
+
+        function updateResults() {
+            const resultsElement = document.getElementById('results');
+            resultsElement.innerHTML = testResults.map(result => {
+                const className = result.status === 'PASS' ? 'success' : 
+                                result.status === 'FAIL' ? 'error' : 
+                                result.status === 'WARN' ? 'warning' : 'info';
+                return `
+                    <div class="test-result ${className}">
+                        <strong>${result.status}: ${result.test}</strong><br>
+                        ${result.message}
+                        ${result.details ? `<br><small>${result.details}</small>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearLog() {
+            document.getElementById('log').textContent = '';
+            testResults = [];
+            updateResults();
+        }
+
+        async function makeRequest(url, options = {}) {
+            try {
+                log(`Making request to: ${url}`);
+                const response = await fetch(url, options);
+                log(`Response status: ${response.status} ${response.statusText}`);
+                return {
+                    ok: response.ok,
+                    status: response.status,
+                    statusText: response.statusText,
+                    url: response.url,
+                    headers: Object.fromEntries(response.headers.entries()),
+                    text: await response.text()
+                };
+            } catch (error) {
+                log(`Request failed: ${error.message}`, 'error');
+                return {
+                    ok: false,
+                    status: 0,
+                    statusText: error.message,
+                    error: error.message
+                };
+            }
+        }
+
+        async function testDashboardAccess() {
+            log('🏠 Testing Dashboard Access');
+            
+            // Test basic dashboard access
+            const dashboardResponse = await makeRequest(`${baseUrl}/dashboard`);
+            if (dashboardResponse.ok) {
+                addResult('Dashboard Access', 'PASS', 'Dashboard is accessible');
+            } else {
+                addResult('Dashboard Access', 'FAIL', `Dashboard returned ${dashboardResponse.status}`, dashboardResponse.statusText);
+            }
+
+            // Test dashboard with cancellation parameters
+            const cancelParams = [
+                '?cancelled=true',
+                '?error=payment_cancelled',
+                '?session_id=cs_test_cancelled',
+                '?cancelled=true&error=user_cancelled'
+            ];
+
+            for (const params of cancelParams) {
+                const response = await makeRequest(`${baseUrl}/dashboard${params}`);
+                if (response.ok) {
+                    addResult(`Dashboard with ${params}`, 'PASS', 'Handles cancellation parameters correctly');
+                } else {
+                    addResult(`Dashboard with ${params}`, 'FAIL', `Returned ${response.status}`, response.statusText);
+                }
+            }
+        }
+
+        async function testUpgradeFlow() {
+            log('💳 Testing Upgrade Flow');
+            
+            // Test checkout session creation
+            const checkoutResponse = await makeRequest(`${baseUrl}/api/stripe/create-checkout-session`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    priceId: 'price_1QJlGdPLtFpCrQhmJBqGJqzd',
+                    customerId: 'cus_test_123'
+                })
+            });
+
+            if (checkoutResponse.ok) {
+                try {
+                    const data = JSON.parse(checkoutResponse.text);
+                    if (data.sessionId) {
+                        addResult('Checkout Session Creation', 'PASS', 'Successfully created checkout session');
+                        log(`Session ID: ${data.sessionId}`);
+                        
+                        // Test what happens when we simulate cancellation
+                        await testCancellationFromSession(data.sessionId);
+                    } else {
+                        addResult('Checkout Session Creation', 'FAIL', 'No session ID returned', checkoutResponse.text);
+                    }
+                } catch (error) {
+                    addResult('Checkout Session Creation', 'FAIL', 'Invalid JSON response', error.message);
+                }
+            } else {
+                addResult('Checkout Session Creation', 'FAIL', `Failed to create session: ${checkoutResponse.status}`, checkoutResponse.text);
+            }
+        }
+
+        async function testCancellationFromSession(sessionId) {
+            log(`🚫 Testing Cancellation from Session: ${sessionId}`);
+            
+            // Simulate what happens when user cancels and returns to dashboard
+            const cancelUrl = `${baseUrl}/dashboard?cancelled=true&session_id=${sessionId}`;
+            const response = await makeRequest(cancelUrl);
+            
+            if (response.ok) {
+                addResult('Cancellation Return', 'PASS', 'Dashboard handles cancelled session correctly');
+                
+                // Check if the response contains any error indicators
+                if (response.text.includes('Service Unavailable') || response.text.includes('503')) {
+                    addResult('Service Unavailable Check', 'FAIL', 'Found Service Unavailable error in response');
+                } else {
+                    addResult('Service Unavailable Check', 'PASS', 'No Service Unavailable error detected');
+                }
+            } else {
+                addResult('Cancellation Return', 'FAIL', `Dashboard returned ${response.status} on cancellation`, response.statusText);
+                
+                if (response.status === 503 || response.text.includes('Service Unavailable')) {
+                    addResult('Service Unavailable Found', 'FAIL', 'This is the reported issue!', `Status: ${response.status}, Response: ${response.text.substring(0, 200)}...`);
+                }
+            }
+        }
+
+        async function testCancellationUrls() {
+            log('🔗 Testing Cancellation URLs');
+            
+            const testUrls = [
+                '/dashboard?cancelled=true',
+                '/dashboard?error=payment_cancelled',
+                '/dashboard?session_id=cs_test_cancelled',
+                '/dashboard?cancelled=true&error=user_cancelled',
+                '/dashboard?stripe_cancelled=true',
+                '/dashboard?payment_status=cancelled'
+            ];
+
+            for (const url of testUrls) {
+                const response = await makeRequest(`${baseUrl}${url}`);
+                if (response.ok) {
+                    addResult(`URL Test: ${url}`, 'PASS', 'URL accessible');
+                } else {
+                    addResult(`URL Test: ${url}`, 'FAIL', `Returned ${response.status}`, response.statusText);
+                    
+                    if (response.status === 503) {
+                        addResult('Service Unavailable Found', 'FAIL', `Found 503 error on ${url}`, response.text.substring(0, 200));
+                    }
+                }
+            }
+        }
+
+        async function testErrorScenarios() {
+            log('⚠️ Testing Error Scenarios');
+            
+            // Test various error conditions that might trigger Service Unavailable
+            const errorTests = [
+                { url: '/dashboard?error=503', name: 'Explicit 503 Error' },
+                { url: '/dashboard?error=service_unavailable', name: 'Service Unavailable Error' },
+                { url: '/dashboard?status=error', name: 'Generic Error Status' },
+                { url: '/api/stripe/webhook', name: 'Webhook Endpoint', method: 'POST' }
+            ];
+
+            for (const test of errorTests) {
+                const options = test.method ? { method: test.method } : {};
+                const response = await makeRequest(`${baseUrl}${test.url}`, options);
+                
+                if (response.status === 503 || response.text.includes('Service Unavailable')) {
+                    addResult(test.name, 'FAIL', 'Service Unavailable error found!', `Status: ${response.status}`);
+                } else if (response.ok) {
+                    addResult(test.name, 'PASS', 'No Service Unavailable error');
+                } else {
+                    addResult(test.name, 'INFO', `Returned ${response.status}`, response.statusText);
+                }
+            }
+        }
+
+        async function runAllTests() {
+            log('🚀 Running All Tests');
+            clearLog();
+            
+            await testDashboardAccess();
+            await testUpgradeFlow();
+            await testCancellationUrls();
+            await testErrorScenarios();
+            
+            log('✅ All tests completed');
+            
+            // Summary
+            const passed = testResults.filter(r => r.status === 'PASS').length;
+            const failed = testResults.filter(r => r.status === 'FAIL').length;
+            const warnings = testResults.filter(r => r.status === 'WARN').length;
+            
+            log(`📊 Summary: ${passed} passed, ${failed} failed, ${warnings} warnings`);
+        }
+
+        // Auto-run basic tests on page load
+        window.addEventListener('load', () => {
+            log('🧪 Payment Cancellation Flow Test Initialized');
+            log('Click "Run All Tests" to start comprehensive testing');
+        });
+    </script>
+</body>
+</html>

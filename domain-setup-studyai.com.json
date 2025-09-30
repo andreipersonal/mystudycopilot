@@ -1,0 +1,51 @@
+{
+  "domain": "studyai.com",
+  "platform": "vercel",
+  "timestamp": "2025-09-30T20:50:55.020Z",
+  "dns": {
+    "totalRecords": 4,
+    "propagatedRecords": 0,
+    "records": [
+      {
+        "type": "A",
+        "name": "studyai.com",
+        "expected": "76.76.19.19",
+        "resolved": false
+      },
+      {
+        "type": "CNAME",
+        "name": "www.studyai.com",
+        "expected": "cname.vercel-dns.com",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "studyai.com",
+        "expected": "v=spf1 include:_spf.google.com ~all",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "_dmarc.studyai.com",
+        "expected": "v=DMARC1; p=quarantine; rua=mailto:dmarc@studyai.com",
+        "resolved": false
+      }
+    ]
+  },
+  "ssl": {
+    "valid": false,
+    "checked": true
+  },
+  "errors": [
+    "SSL certificate check failed: connect ECONNREFUSED 8.154.32.192:443",
+    "Domain setup failed: Command failed: vercel --version\n'vercel' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+  ],
+  "warnings": [
+    "Domain may not be registered or not responding",
+    "A record not matching: expected 76.76.19.19, got 8.154.32.192",
+    "CNAME record not found for www.studyai.com",
+    "TXT record not found for studyai.com",
+    "TXT record not found for _dmarc.studyai.com"
+  ],
+  "status": "NEEDS_ATTENTION"
+}

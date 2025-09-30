@@ -1,0 +1,71 @@
+{
+  "assumptions": {
+    "launchDate": "2025-09-30",
+    "marketSize": 1000000,
+    "conversionRates": {
+      "freeToStudent": 0.05,
+      "studentToPro": 0.15,
+      "proToInstitution": 0.02
+    },
+    "churnRates": {
+      "student": 0.05,
+      "pro": 0.03,
+      "institution": 0.01
+    },
+    "growthRates": {
+      "month1to6": 0.2,
+      "month7to12": 0.15,
+      "month13plus": 0.1
+    }
+  },
+  "scenarios": {
+    "conservative": {
+      "description": "Conservative growth scenario",
+      "multiplier": 0.5,
+      "userGrowth": {
+        "month1": 100,
+        "month6": 300,
+        "month12": 800,
+        "month24": 2000
+      },
+      "revenue": {
+        "month1": 789,
+        "month6": 2368,
+        "month12": 6316,
+        "month24": 15791
+      }
+    },
+    "realistic": {
+      "description": "Realistic growth scenario",
+      "multiplier": 1,
+      "userGrowth": {
+        "month1": 200,
+        "month6": 800,
+        "month12": 2500,
+        "month24": 8000
+      },
+      "revenue": {
+        "month1": 1579,
+        "month6": 6316,
+        "month12": 19740,
+        "month24": 63167
+      }
+    },
+    "optimistic": {
+      "description": "Optimistic growth scenario",
+      "multiplier": 2,
+      "userGrowth": {
+        "month1": 500,
+        "month6": 2000,
+        "month12": 8000,
+        "month24": 25000
+      },
+      "revenue": {
+        "month1": 3947,
+        "month6": 15791,
+        "month12": 63167,
+        "month24": 197400
+      }
+    }
+  }
+}

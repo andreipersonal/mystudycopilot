@@ -1,0 +1,48 @@
+/* Quiz-specific styles */
+
+/* Enable neon cursor in quiz section */
+.quiz-option-target {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='black' stroke='%230ABABA' stroke-width='2'/%3E%3C/svg%3E"), auto;
+}
+
+/* Make text selectable with neon cursor */
+.quiz-option-target label {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Ccircle cx='12' cy='12' r='10' fill='black' stroke='%230ABABA' stroke-width='2'/%3E%3C/svg%3E"), auto;
+}
+
+/* Improve radio button styling */
+.quiz-option-target [role="radio"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make the radio circle fully colored when selected */
+.quiz-option-target [data-state="checked"] {
+  background-color: #0ABABA;
+  border-color: #0ABABA;
+}
+
+/* Style the indicator circle to be properly centered */
+.quiz-option-target [data-state="checked"] .lucide-circle {
+  fill: white;
+  color: white;
+}
+
+/* Feedback text colors */
+.quiz-feedback-correct {
+  color: #10b981; /* Green */
+  font-weight: 600;
+}
+
+.quiz-feedback-incorrect {
+  color: #ef4444; /* Red */
+  font-weight: 600;
+}
+
+/* Explanation text styling */
+.quiz-explanation {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}

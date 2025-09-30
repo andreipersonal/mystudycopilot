@@ -1,0 +1,1 @@
+﻿This is a test document for DOCX processing. It contains sample text that should be extracted by the document processing API. The content includes multiple sentences to test the extraction capabilities.

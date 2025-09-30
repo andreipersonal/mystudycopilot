@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-09-28T19:56:58.867Z",
+  "tests": [
+    {
+      "test": "Dashboard Page Load",
+      "status": "passed",
+      "timestamp": "2025-09-28T19:57:03.893Z",
+      "loadTime": "4213ms",
+      "message": "Page loaded in 4213ms"
+    },
+    {
+      "test": "TrialStatus Component Detection",
+      "status": "warning",
+      "timestamp": "2025-09-28T19:57:03.926Z",
+      "message": "TrialStatus component not visible - user may not be in trial period"
+    },
+    {
+      "test": "Subscription Upgrade Elements",
+      "status": "warning",
+      "timestamp": "2025-09-28T19:57:03.969Z",
+      "message": "No upgrade elements found - user may already be subscribed"
+    },
+    {
+      "test": "Page Performance",
+      "status": "passed",
+      "timestamp": "2025-09-28T19:57:03.971Z",
+      "metrics": {
+        "domContentLoaded": 0,
+        "loadComplete": 3.100000023841858,
+        "totalTime": 2817
+      },
+      "message": "Total load time: 2817ms (Good)"
+    },
+    {
+      "test": "Analytics Integration",
+      "status": "warning",
+      "timestamp": "2025-09-28T19:57:03.974Z",
+      "message": "No analytics tracking found"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "warnings": 0,
+    "warning": null
+  }
+}

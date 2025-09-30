@@ -1,0 +1,281 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 175 100% 10%; /* Much darker primary for better contrast */
+    --primary-foreground: 0 0% 100%; /* Pure white text */
+    --secondary: 240 10% 3.9%; /* Black */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 175 90% 95%;  /* Light tint of Tiffany blue */
+    --accent-foreground: 175 90% 35%; /* Darker shade of Tiffany blue */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 175 90% 38%; /* Match primary */
+    --radius: 0.5rem;
+  }
+
+  /* Global selection styles */
+  ::selection {
+    background-color: #0ABABA; /* Tiffany blue */
+    color: white;
+  }
+
+  /* Custom hover effect for buttons */
+  .hover-expand-white {
+    position: relative; /* Needed for absolute positioning of pseudo-element */
+    overflow: hidden; /* Hide the pseudo-element initially */
+    z-index: 1; /* Ensure button content is above pseudo-element */
+  }
+
+  .hover-expand-white::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background-color: rgba(255, 255, 255, 0.2); /* Semi-transparent white */
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s ease-out, height 0.3s ease-out;
+    z-index: -1; /* Position behind button content */
+  }
+
+  /* Custom Radio Button Indicator */
+  /* Custom Radio Button Indicator - Larger hit area and clear selection */
+  /* Target the container div for hover/padding */
+  .upload-form-radio-item-container {
+      @apply p-2 rounded-md hover:bg-tiffanyBlue/10 transition-colors duration-200 cursor-pointer;
+  }
+  /* Style the inner circle indicator */
+  /* Style the radio item itself */
+  .upload-form-radio-item {
+      @apply appearance-none h-4 w-4 rounded-full border-2 border-primary ring-offset-background focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200;
+      background-color: transparent;
+  }
+   /* Style when checked */
+  .upload-form-radio-item[data-state=checked] {
+      background-color: #0ABABA !important; /* Fill outer circle */
+      border-color: #0ABABA !important; /* Match border color */
+  }
+   /* Target the ::after pseudo-element (inner dot) specifically when checked - Force hide */
+  .upload-form-radio-item[data-state=checked]::after {
+      background-image: none !important;
+      background-color: transparent !important;
+      border: none !important; /* Ensure no border */
+      width: 0 !important; /* Force zero size */
+      height: 0 !important; /* Force zero size */
+      content: '' !important; /* Ensure empty content */
+      display: none !important;
+  }
+  /* Style the label */
+  .upload-form-radio-label {
+      @apply text-sm font-normal cursor-pointer pl-2; /* Add padding to separate from custom radio */
+  }
+  /* Optional: De-emphasize outer ring on check */
+  /* .upload-form-radio-item-container [data-state=checked] > div[role=radio] {
+      border-color: transparent;
+  } */
+
+  .hover-expand-white:hover::before {
+    width: 200%; /* Expand to cover button */
+    height: 200%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 175 95% 50%;  /* Brighter Tiffany blue for neon effect */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 85%; /* Much lighter grey for visibility */
+    --accent: 175 90% 22%;  /* Darker tint of Tiffany blue */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 175 90% 38%; /* Match primary */
+  }
+  
+  /* Removed separate body rule (if any existed) */
+}
+
+/* Removed global cursor hiding rules - handled by MainLayoutWrapper */
+
+/* Removed global cursor hiding rules - handled by MainLayoutWrapper */
+
+@layer base {
+  * {
+    @apply border-border;
+    /* cursor: none; */ /* Removed cursor hiding */
+  }
+  html, body { /* Apply to both */
+    @apply min-h-screen;
+  }
+  body {
+    /* Apply background styles to body */
+    @apply bg-background text-foreground bg-[url('/fianal1.png')] bg-cover bg-center bg-fixed; /* Removed sepia filter */
+    /* Removed animation from body */
+    /* Add black shadow to default foreground text */
+    /* Removed global text shadow */
+    /* cursor: none; */ /* Removed cursor hiding */
+  }
+}
+
+/* Add neon effect to tiffany blue text color */
+.dark .text-tiffanyBlue {
+  /* Restored text-shadow for neon effect */
+  text-shadow: 0 0 5px rgba(10, 186, 181, 1),
+               0 0 10px rgba(10, 186, 181, 0.8),
+               0 0 15px rgba(10, 186, 181, 0.6);
+}
+
+/* Removed muted text shadow rule */
+
+/* Define the slow panning animation */
+@keyframes slowPan {
+  0% { background-position: 50% 0%; }   /* Start at top */
+  100% { background-position: 50% 100%; } /* End at bottom */
+}
+
+/* Apply background via pseudo-element with animation and filter */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  background-image: url('/fianal1.png');
+  background-size: cover;
+  /* background-position: center; */ /* Removed potentially conflicting property */
+  /* filter: grayscale(20%); */ /* Removed grayscale filter */
+  /* opacity: 1; */
+  animation: slowPan 25s linear infinite alternate; /* Moderate speed, alternating animation */
+  z-index: -2; /* Behind overlay */
+}
+/* Re-add semi-transparent black overlay (very subtle) */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1; /* Place overlay above background but behind content */
+  background-color: rgba(0, 0, 0, 0.1); /* Very subtle overlay */
+  pointer-events: none; /* Allow clicks through */
+}
+/* Removed black overlay rule */
+
+/* Removed black overlay rule */
+
+
+
+/* Removed #custom-cursor styles */
+
+/* Animation for floating text in brainrot player */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Animation for text fade-in */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+/* Animation for blinking cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Mind Map Text Shadow for React Flow */
+.mindmap-display .react-flow__node .react-flow__node-label, /* Target default label */
+.mindmap-display .react-flow__node div /* Target custom label wrapper if used */ {
+  text-shadow: 0 0 3px #0ABAB5, 0 0 5px #0ABAB5; /* Adjust blur/spread as needed */
+  /* Ensure fill/color is white if not set by node style */
+  fill: white;
+  color: white;
+}
+/* Mind Map Text Shadow */
+.mindmap-container svg text {
+  text-shadow: 0 0 3px #0ABAB5, 0 0 5px #0ABAB5; /* Adjust blur/spread as needed */
+  /* Ensure fill is white if not set by Graphviz */
+  fill: white;
+}
+
+/* Accessibility: Enhanced Focus Indicators */
+/* Global focus styles for all interactive elements */
+*:focus {
+  outline: 2px solid #0ABAB5; /* Tiffany blue outline */
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(10, 186, 181, 0.2); /* Subtle glow */
+}
+
+/* Enhanced focus for buttons */
+button:focus,
+.btn:focus,
+[role="button"]:focus {
+  outline: 3px solid #0ABAB5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(10, 186, 181, 0.3);
+}
+
+/* Enhanced focus for links */
+a:focus {
+  outline: 2px solid #0ABAB5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(10, 186, 181, 0.2);
+  text-decoration: underline;
+}
+
+/* Enhanced focus for form inputs */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #0ABAB5;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px rgba(10, 186, 181, 0.2);
+  border-color: #0ABAB5;
+}
+
+/* Skip link focus enhancement */
+.skip-link:focus {
+  outline: 3px solid #0ABAB5;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(10, 186, 181, 0.4);
+}
+
+/* Force color contrast fixes for accessibility */
+.bg-primary {
+  background-color: #003d3a !important; /* Very dark teal for maximum contrast */
+  color: #ffffff !important; /* Pure white text */
+}
+
+.bg-tiffanyBlue {
+  background-color: #0a5a56 !important; /* Darker tiffany blue for better contrast */
+  color: #ffffff !important; /* Pure white text */
+}

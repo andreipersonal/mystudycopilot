@@ -1,0 +1,58 @@
+{
+  "timestamp": "2025-09-28T19:58:57.472Z",
+  "tests": {
+    "Dashboard Page Load": {
+      "status": "PASS",
+      "message": "Page loaded in 4597ms",
+      "details": {
+        "loadTime": 4597
+      }
+    },
+    "Upgrade Section Detection": {
+      "status": "FAIL",
+      "message": "Upgrade section not found",
+      "error": "Waiting for selector `Upgrade Your Experience` failed"
+    },
+    "Subscription Plan Cards": {
+      "status": "FAIL",
+      "message": "No subscription plan cards found"
+    },
+    "Upgrade Buttons Detection": {
+      "status": "FAIL",
+      "message": "Error detecting upgrade buttons",
+      "error": "SyntaxError: Failed to execute 'querySelectorAll' on 'Document': 'button:has-text(\"Upgrade to\"), button[class*=\"gradient\"]:has-text(\"Upgrade\")' is not a valid selector."
+    },
+    "TrialStatus Component": {
+      "status": "PASS",
+      "message": "TrialStatus component is visible"
+    },
+    "TrialStatus Button Click": {
+      "status": "FAIL",
+      "message": "TrialStatus button click failed: page.waitForTimeout is not a function"
+    },
+    "Performance Metrics": {
+      "status": "PASS",
+      "message": "Performance metrics collected",
+      "details": {
+        "domContentLoaded": 0.10000002384185791,
+        "loadComplete": 1.300000011920929,
+        "firstPaint": 1268,
+        "firstContentfulPaint": 1268
+      }
+    }
+  },
+  "performance": {
+    "pageLoadTime": 4597,
+    "domContentLoaded": 0.10000002384185791,
+    "loadComplete": 1.300000011920929,
+    "firstPaint": 1268,
+    "firstContentfulPaint": 1268
+  },
+  "errors": [
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: Error while trying to use the following icon from the Manifest: http://localhost:3000/logo.svg (Download error or resource isn't a valid image)",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: Failed to load resource: net::ERR_FAILED"
+  ]
+}

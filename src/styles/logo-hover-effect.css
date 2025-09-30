@@ -1,0 +1,81 @@
+/* Logo hover effect with text reveal animation */
+
+/* === removing default button style ===*/
+.logo-button {
+  margin: 0;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+
+/* button styling */
+.logo-button {
+  --border-right: 6px;
+  --text-stroke-color: #000000; /* Black color for the outline */
+  --animation-color: #0ABAB5; /* Tiffany blue color for the hover effect */
+  --fs-size: 30px; /* Match the font size in the SVG */
+}
+
+/* Base text styling */
+.actual-text {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* this is the text, when you hover on button */
+.hover-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  opacity: 0;
+  overflow: hidden;
+  transition: width 0.5s ease, opacity 0.3s ease;
+  color: var(--animation-color);
+}
+
+/* hover effect */
+.logo-button:hover .hover-text {
+  width: 100%;
+  opacity: 1;
+  filter: drop-shadow(0 0 23px var(--animation-color));
+}
+
+.logo-button:hover .actual-text {
+  opacity: 0;
+}
+
+/* Liquid metal text specific styles */
+.liquid-metal-text {
+  font-family: 'Segoe Script', 'Brush Script MT', cursive;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: all 0.3s ease;
+}
+
+/* Animation for the liquid metal effect */
+@keyframes liquidRipple {
+  0% {
+    filter: url(#liquidMetal);
+    transform: scale(1.00);
+  }
+  50% {
+    filter: url(#liquidMetal);
+    transform: scale(1.01);
+  }
+  100% {
+    filter: url(#liquidMetal);
+    transform: scale(1.00);
+  }
+}
+
+/* Combined hover effect */
+.logo-button:hover .liquid-metal-text {
+  animation: liquidRipple 4s infinite ease-in-out;
+}

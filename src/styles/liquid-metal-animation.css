@@ -1,0 +1,47 @@
+/* Animation styles for the liquid metal logo */
+
+@keyframes liquidRipple {
+  0% {
+    filter: url(#liquidMetal);
+    transform: scale(1.00);
+  }
+  50% {
+    filter: url(#liquidMetal);
+    transform: scale(1.02);
+  }
+  100% {
+    filter: url(#liquidMetal);
+    transform: scale(1.00);
+  }
+}
+
+@keyframes borderGlow {
+  0% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 3px #0ABAB5);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #0ABAB5);
+  }
+  100% {
+    opacity: 0.7;
+    filter: drop-shadow(0 0 3px #0ABAB5);
+  }
+}
+
+/* Apply the animation to the SVG text when hovered */
+.liquid-metal-text:hover {
+  animation: liquidRipple 4s infinite ease-in-out;
+}
+
+/* Glow effect for the tiffany blue text */
+.tiffany-glow {
+  animation: borderGlow 2s infinite ease-in-out;
+  transition: all 0.5s ease-in-out;
+}
+
+/* Enhance the clip path transition */
+#revealClip rect {
+  transition: width 0.5s ease-in-out;
+}

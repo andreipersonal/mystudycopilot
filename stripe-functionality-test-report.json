@@ -1,0 +1,257 @@
+{
+  "timestamp": "2025-09-17T21:23:08.826Z",
+  "environment": "test",
+  "tests": [
+    {
+      "name": "Stripe Client Configuration",
+      "status": "PASSED",
+      "details": "stripe.ts file exists",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.830Z"
+    },
+    {
+      "name": "Premium Price ID Configuration",
+      "status": "PASSED",
+      "details": "Real Stripe price ID found for Premium",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.830Z"
+    },
+    {
+      "name": "Ultimate Price ID Configuration",
+      "status": "PASSED",
+      "details": "Real Stripe price ID found for Ultimate",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.830Z"
+    },
+    {
+      "name": "Stripe Server Configuration",
+      "status": "PASSED",
+      "details": "stripe-server.ts file exists",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.831Z"
+    },
+    {
+      "name": "Stripe Publishable Key",
+      "status": "PASSED",
+      "details": "Environment variable configured",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.831Z"
+    },
+    {
+      "name": "Stripe Secret Key",
+      "status": "PASSED",
+      "details": "Environment variable configured",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:08.832Z"
+    },
+    {
+      "name": "Stripe Webhook Secret",
+      "status": "WARNING",
+      "details": "STRIPE_WEBHOOK_SECRET missing",
+      "recommendation": "Add webhook secret for production",
+      "timestamp": "2025-09-17T21:23:08.832Z"
+    },
+    {
+      "name": "Checkout Session Endpoint (Real Price)",
+      "status": "FAILED",
+      "details": "Endpoint error: request to http://localhost:3001/api/stripe/create-checkout-session failed, reason: ",
+      "recommendation": "Check API route implementation",
+      "timestamp": "2025-09-17T21:23:08.974Z"
+    },
+    {
+      "name": "Checkout Error Handling",
+      "status": "WARNING",
+      "details": "Error handling may need improvement",
+      "recommendation": "Add better error validation",
+      "timestamp": "2025-09-17T21:23:08.980Z"
+    },
+    {
+      "name": "Billing Portal Endpoint",
+      "status": "WARNING",
+      "details": "Unexpected response: 0",
+      "recommendation": "Verify customer validation",
+      "timestamp": "2025-09-17T21:23:08.991Z"
+    },
+    {
+      "name": "Customer Data Endpoint",
+      "status": "WARNING",
+      "details": "Unexpected response: 0",
+      "recommendation": "Verify customer lookup logic",
+      "timestamp": "2025-09-17T21:23:09.007Z"
+    },
+    {
+      "name": "Webhook Endpoint",
+      "status": "WARNING",
+      "details": "Unexpected response: 0",
+      "recommendation": "Verify webhook signature validation",
+      "timestamp": "2025-09-17T21:23:09.034Z"
+    },
+    {
+      "name": "Subscription Manager Component",
+      "status": "PASSED",
+      "details": "Component file exists",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.035Z"
+    },
+    {
+      "name": "Subscription Plans Integration",
+      "status": "WARNING",
+      "details": "Component may not use centralized plan configuration",
+      "recommendation": "Use SUBSCRIPTION_PLANS from stripe.ts",
+      "timestamp": "2025-09-17T21:23:09.036Z"
+    },
+    {
+      "name": "Subscription Plans Configuration",
+      "status": "PASSED",
+      "details": "Plans defined in stripe.ts",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.037Z"
+    },
+    {
+      "name": "Plan Configuration Completeness",
+      "status": "PASSED",
+      "details": "Plans include price IDs and features",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.038Z"
+    },
+    {
+      "name": "Subscription Update Method",
+      "status": "PASSED",
+      "details": "updateSubscription method exists in AuthContext",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.039Z"
+    },
+    {
+      "name": "Subscription State Tracking",
+      "status": "PASSED",
+      "details": "Subscription tier tracked in auth state",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.039Z"
+    },
+    {
+      "name": "Dashboard Billing Integration",
+      "status": "PASSED",
+      "details": "Billing management integrated in dashboard",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.040Z"
+    },
+    {
+      "name": "Dashboard Subscription Display",
+      "status": "PASSED",
+      "details": "Dashboard shows subscription information",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.041Z"
+    },
+    {
+      "name": "Profile Billing Integration",
+      "status": "PASSED",
+      "details": "Billing tab and Stripe data integration found",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.041Z"
+    },
+    {
+      "name": "Profile Billing Portal Access",
+      "status": "PASSED",
+      "details": "Billing portal access available in profile",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.041Z"
+    },
+    {
+      "name": "Payment History Display",
+      "status": "PASSED",
+      "details": "Payment history component found in profile",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.042Z"
+    },
+    {
+      "name": "Payment Methods Display",
+      "status": "PASSED",
+      "details": "Payment methods display found",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.043Z"
+    },
+    {
+      "name": "Transaction Amount Display",
+      "status": "PASSED",
+      "details": "Transaction amounts are displayed",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.043Z"
+    },
+    {
+      "name": "Transaction Webhook Handling",
+      "status": "PASSED",
+      "details": "Payment success webhook handler found",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.044Z"
+    },
+    {
+      "name": "Subscription Update Webhook",
+      "status": "PASSED",
+      "details": "Subscription update webhook handler found",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.044Z"
+    },
+    {
+      "name": "Subscription State Management",
+      "status": "PASSED",
+      "details": "Subscription tier tracked in auth context",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.045Z"
+    },
+    {
+      "name": "Subscription Update Function",
+      "status": "PASSED",
+      "details": "Subscription update function available",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.045Z"
+    },
+    {
+      "name": "Dashboard Real-Time Updates",
+      "status": "PASSED",
+      "details": "Dashboard fetches fresh Stripe data",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.045Z"
+    },
+    {
+      "name": "Profile Real-Time Updates",
+      "status": "PASSED",
+      "details": "Profile fetches fresh billing data",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.046Z"
+    },
+    {
+      "name": "Webhook Signature Verification",
+      "status": "PASSED",
+      "details": "Webhook signature verification implemented",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.047Z"
+    },
+    {
+      "name": "Webhook Secret Usage",
+      "status": "PASSED",
+      "details": "Webhook secret properly used",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.047Z"
+    },
+    {
+      "name": "Customer ID Validation",
+      "status": "PASSED",
+      "details": "Customer ID validation implemented",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.047Z"
+    },
+    {
+      "name": "Price ID Validation",
+      "status": "PASSED",
+      "details": "Price ID validation implemented",
+      "recommendation": "",
+      "timestamp": "2025-09-17T21:23:09.048Z"
+    }
+  ],
+  "summary": {
+    "total": 35,
+    "passed": 28,
+    "failed": 1,
+    "warnings": 6
+  }
+}

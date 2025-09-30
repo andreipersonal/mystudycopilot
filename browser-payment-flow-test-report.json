@@ -1,0 +1,61 @@
+{
+  "timestamp": "2025-09-30T21:33:58.095Z",
+  "environment": "browser-test",
+  "baseUrl": "http://localhost:3001",
+  "results": [
+    {
+      "name": "Server Connection",
+      "status": "passed",
+      "details": "Successfully loaded homepage",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:44.634Z"
+    },
+    {
+      "name": "User Authentication",
+      "status": "warning",
+      "details": "Get Started clicked but not on auth page: http://localhost:3001/",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:47.041Z"
+    },
+    {
+      "name": "Pricing Page",
+      "status": "warning",
+      "details": "Pricing page loaded but no pricing elements found",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:49.712Z"
+    },
+    {
+      "name": "Upgrade Flow",
+      "status": "warning",
+      "details": "Found buttons but no clear premium/ultimate upgrade option",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:52.549Z"
+    },
+    {
+      "name": "Dashboard Access",
+      "status": "warning",
+      "details": "Dashboard loaded but no subscription elements found",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:56.517Z"
+    },
+    {
+      "name": "Stripe Integration",
+      "status": "passed",
+      "details": "Stripe.js successfully loaded",
+      "recommendation": "",
+      "timestamp": "2025-09-30T21:33:56.519Z"
+    }
+  ],
+  "screenshots": [
+    "C:\\Users\\victo\\Desktop\\work\\studycopilot3\\test-screenshots\\screenshot-homepage-2025-09-30T21-33-43-806Z.png",
+    "C:\\Users\\victo\\Desktop\\work\\studycopilot3\\test-screenshots\\screenshot-auth-page-2025-09-30T21-33-46-767Z.png",
+    "C:\\Users\\victo\\Desktop\\work\\studycopilot3\\test-screenshots\\screenshot-pricing-page-2025-09-30T21-33-49-105Z.png",
+    "C:\\Users\\victo\\Desktop\\work\\studycopilot3\\test-screenshots\\screenshot-dashboard-2025-09-30T21-33-54-899Z.png"
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 2,
+    "failed": 0,
+    "warnings": 4
+  }
+}

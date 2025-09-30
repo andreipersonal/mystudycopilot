@@ -1,0 +1,185 @@
+/* Legacy gallery styles - keeping for backward compatibility */
+.gallery-container {
+  position: relative;
+  height: 700px; /* Further increased height */
+  width: 100%;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+  will-change: transform; /* Hint to browser for optimization */
+  -webkit-backface-visibility: hidden; /* Safari optimization */
+  backface-visibility: hidden;
+}
+
+.gallery-gradient {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 48px;
+  z-index: 10;
+  pointer-events: none; /* Prevent interference with interactions */
+}
+
+.gallery-gradient-left {
+  left: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, #060606 100%);
+}
+
+.gallery-gradient-right {
+  right: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, #060606 100%);
+}
+
+.gallery-content {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px; /* Enhanced perspective */
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+}
+
+.gallery-track {
+  display: flex;
+  height: auto;
+  min-height: 200px;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  transform-style: preserve-3d;
+  width: 100%;
+  will-change: transform; /* Optimize for transform changes */
+  -webkit-transform-style: preserve-3d; /* Safari support */
+  -webkit-backface-visibility: hidden; /* Safari optimization */
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased; /* Improve text rendering */
+  -moz-osx-font-smoothing: grayscale; /* Improve text rendering in Firefox */
+  transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+  transition: transform 0.03s linear; /* Faster, simpler transition for better performance */
+  transition-timing-function: cubic-bezier(0.1, 0, 0.1, 1); /* Smoother timing function */
+}
+
+/* New optimized rolling gallery styles */
+.rolling-gallery-container {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  perspective: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rolling-gallery-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.rolling-gallery-cylinder {
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: grab;
+}
+
+.rolling-gallery-cylinder:active {
+  cursor: grabbing;
+}
+
+.rolling-gallery-face {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.rolling-gallery-face:hover {
+  transform: scale(1.05);
+}
+
+.rolling-gallery-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: #81D8D0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(129, 216, 208, 0.3);
+  border-top: 3px solid #81D8D0;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  box-shadow: 0 0 15px rgba(129, 216, 208, 0.4);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.gallery-track:active {
+  cursor: grabbing;
+}
+
+.gallery-item {
+  position: absolute;
+  display: flex;
+  height: 300px; /* Fixed height for all items */
+  width: 300px; /* Fixed width for all items */
+  align-items: center;
+  justify-content: center;
+  padding: 8%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; /* Safari support */
+  transform-style: preserve-3d;
+  will-change: transform; /* Optimize for transform changes */
+  transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+  transition: transform 0.1s linear; /* Simplified transition for better performance */
+}
+
+.gallery-img {
+  pointer-events: none;
+  height: 200px;
+  width: 200px;
+  border-radius: 15px;
+  border: 3px solid #fff;
+  object-fit: cover;
+  transform: translate3d(0, 0, 0); /* Force hardware acceleration */
+  will-change: transform; /* Optimize for transform changes */
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1); /* Faster, optimized transition */
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.05) translate3d(0, 0, 0);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1); /* Faster, optimized transition */
+}
+
+@media (max-width: 768px) {
+  .gallery-item {
+    padding: 6%;
+    height: 240px; /* Smaller fixed height for mobile */
+    width: 240px; /* Smaller fixed width for mobile */
+  }
+  .gallery-img {
+    height: 160px;
+    width: 160px;
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp": "2025-09-28T20:00:47.908Z",
+  "userStatus": {},
+  "tests": {
+    "Dashboard Page Load": {
+      "status": "PASS",
+      "message": "Page loaded in 4607ms"
+    }
+  },
+  "performance": {
+    "pageLoadTime": 4607
+  },
+  "errors": [
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Console Error: Error while trying to use the following icon from the Manifest: http://localhost:3000/logo.svg (Download error or resource isn't a valid image)",
+    "Console Error: The value of the Content Security Policy directive 'trusted_types' contains an invalid policy: 'none'. It will be ignored. Note that 'none' has no effect unless it is the only expression in the directive value.",
+    "Test suite error: SyntaxError: Failed to execute 'querySelector' on 'Document': 'text=\"Upgrade Your Experience\"' is not a valid selector."
+  ]
+}

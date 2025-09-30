@@ -1,0 +1,50 @@
+{
+  "domain": "studycopilot.com",
+  "platform": "vercel",
+  "timestamp": "2025-09-30T20:41:33.580Z",
+  "dns": {
+    "totalRecords": 4,
+    "propagatedRecords": 1,
+    "records": [
+      {
+        "type": "A",
+        "name": "studycopilot.com",
+        "expected": "76.76.19.19",
+        "resolved": false
+      },
+      {
+        "type": "CNAME",
+        "name": "www.studycopilot.com",
+        "expected": "cname.vercel-dns.com",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "studycopilot.com",
+        "expected": "v=spf1 include:_spf.google.com ~all",
+        "resolved": true
+      },
+      {
+        "type": "TXT",
+        "name": "_dmarc.studycopilot.com",
+        "expected": "v=DMARC1; p=quarantine; rua=mailto:dmarc@studycopilot.com",
+        "resolved": false
+      }
+    ]
+  },
+  "ssl": {
+    "valid": false,
+    "checked": true
+  },
+  "errors": [
+    "SSL certificate check failed: read ECONNRESET",
+    "Domain setup failed: Command failed: vercel --version\n'vercel' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+  ],
+  "warnings": [
+    "Domain may not be registered or not responding",
+    "A record not matching: expected 76.76.19.19, got 213.186.33.5",
+    "CNAME record not found for www.studycopilot.com",
+    "TXT record not found for _dmarc.studycopilot.com"
+  ],
+  "status": "NEEDS_ATTENTION"
+}

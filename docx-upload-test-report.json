@@ -1,0 +1,36 @@
+{
+  "timestamp": "2025-09-13T10:43:05.943Z",
+  "summary": {
+    "successful": 0,
+    "failed": 0,
+    "errors": 5,
+    "total": 5
+  },
+  "results": [
+    {
+      "endpoint": "Mindmap",
+      "status": "ERROR",
+      "error": "fetch is not a function"
+    },
+    {
+      "endpoint": "Quizzes",
+      "status": "ERROR",
+      "error": "fetch is not a function"
+    },
+    {
+      "endpoint": "Tests",
+      "status": "ERROR",
+      "error": "fetch is not a function"
+    },
+    {
+      "endpoint": "Brainrot",
+      "status": "ERROR",
+      "error": "fetch is not a function"
+    },
+    {
+      "endpoint": "Process Document",
+      "status": "ERROR",
+      "error": "fetch is not a function"
+    }
+  ]
+}

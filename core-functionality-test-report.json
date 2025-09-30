@@ -1,0 +1,65 @@
+{
+  "summary": {
+    "total": 9,
+    "passed": 7,
+    "failed": 2,
+    "passRate": "77.8%"
+  },
+  "timestamp": "2025-09-17T21:23:03.184Z",
+  "results": [
+    {
+      "test": "Homepage Load",
+      "status": "FAIL",
+      "timestamp": "2025-09-17T21:22:41.546Z",
+      "details": "Navigation timeout of 10000 ms exceeded"
+    },
+    {
+      "test": "Navigation Elements",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:41.605Z",
+      "details": "Found: Home, Features, Pricing, About, Contact"
+    },
+    {
+      "test": "Auth Page Access",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:43.962Z",
+      "details": "Auth form found"
+    },
+    {
+      "test": "Upload Page Access",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:46.146Z",
+      "details": "Upload interface found"
+    },
+    {
+      "test": "Dashboard Access",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:50.150Z",
+      "details": "Dashboard page loaded"
+    },
+    {
+      "test": "API /api/auth/signin",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:54.631Z",
+      "details": "Status: 200"
+    },
+    {
+      "test": "API /api/payment/stripe",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:22:56.496Z",
+      "details": "Status: 405"
+    },
+    {
+      "test": "API /api/process-document",
+      "status": "PASS",
+      "timestamp": "2025-09-17T21:23:01.181Z",
+      "details": "Status: 405"
+    },
+    {
+      "test": "Responsive Design",
+      "status": "FAIL",
+      "timestamp": "2025-09-17T21:23:02.811Z",
+      "details": "page.waitForTimeout is not a function"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "testSuite": "Monitoring Endpoints Comprehensive Test",
+  "timestamp": "2025-09-24T15:02:12.557Z",
+  "duration": "6473ms",
+  "baseUrl": "http://localhost:3000",
+  "results": [
+    {
+      "name": "Health Endpoint Connectivity",
+      "status": "FAILED",
+      "details": "Connection failed: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+      "recommendation": "Ensure server is running and endpoint is accessible",
+      "timestamp": "2025-09-24T15:02:06.650Z"
+    },
+    {
+      "name": "Performance Endpoint Structure",
+      "status": "PASSED",
+      "details": "All required fields present: system, timestamp, responseTime",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:07.240Z"
+    },
+    {
+      "name": "System Information Collection",
+      "status": "PASSED",
+      "details": "Memory usage: 179MB, Uptime: 446s",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:07.240Z"
+    },
+    {
+      "name": "Metrics Endpoint Structure",
+      "status": "PASSED",
+      "details": "Metrics collected - Requests: 0, Avg Response: 0ms, Error Rate: 0%",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:07.949Z"
+    },
+    {
+      "name": "Metrics Time Window Parameter",
+      "status": "PASSED",
+      "details": "Time window parameter working correctly",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:08.415Z"
+    },
+    {
+      "name": "Logs Endpoint Structure",
+      "status": "PASSED",
+      "details": "Logs retrieved - Total: 1, Filters: {\"level\":\"all\",\"limit\":100,\"since\":\"all\",\"context\":\"all\"}",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:09.022Z"
+    },
+    {
+      "name": "Log Filtering Functionality",
+      "status": "PASSED",
+      "details": "Log filtering by level and limit working correctly",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:09.513Z"
+    },
+    {
+      "name": "Rate Limiting Functionality",
+      "status": "WARNING",
+      "details": "Rate limiting may not be active or limits are very high",
+      "recommendation": "Verify rate limiting configuration",
+      "timestamp": "2025-09-24T15:02:11.594Z"
+    },
+    {
+      "name": "Invalid Endpoint Handling",
+      "status": "PASSED",
+      "details": "Invalid endpoints properly return 404",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:12.025Z"
+    },
+    {
+      "name": "Parameter Validation",
+      "status": "PASSED",
+      "details": "Malformed parameters handled gracefully",
+      "recommendation": "",
+      "timestamp": "2025-09-24T15:02:12.557Z"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 8,
+    "failed": 1,
+    "warnings": 1
+  },
+  "overallStatus": {
+    "status": "NEEDS IMPROVEMENT",
+    "successRate": "80.0",
+    "recommendation": "Critical issues need to be resolved",
+    "details": "8 passed, 1 failed, 1 warnings out of 10 tests"
+  }
+}

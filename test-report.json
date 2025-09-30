@@ -1,0 +1,38 @@
+{
+  "timestamp": "2025-09-11T17:45:56.866Z",
+  "summary": {
+    "total": 4,
+    "successful": 0,
+    "successRate": "0.0%"
+  },
+  "results": [
+    {
+      "file": "sample.pdf",
+      "type": "application/pdf",
+      "description": "PDF document test",
+      "success": false,
+      "error": "fetch is not a function"
+    },
+    {
+      "file": "sample.docx",
+      "type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "description": "DOCX document test",
+      "success": false,
+      "error": "fetch is not a function"
+    },
+    {
+      "file": "sample.jpg",
+      "type": "image/jpeg",
+      "description": "JPEG image OCR test",
+      "success": false,
+      "error": "fetch is not a function"
+    },
+    {
+      "file": "sample.png",
+      "type": "image/png",
+      "description": "PNG image OCR test",
+      "success": false,
+      "error": "fetch is not a function"
+    }
+  ]
+}

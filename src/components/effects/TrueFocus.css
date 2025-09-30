@@ -1,0 +1,37 @@
+.focus-container {
+  position: relative;
+  display: inline-block; /* Or flex, depending on layout */
+  font-size: 2rem; /* Example size */
+  /* color: black !important; */ /* Removed forced black color */
+  font-weight: bold;
+  font-family: Impact, Charcoal, sans-serif; /* Changed font */
+  color: black; /* Reverted to black text */
+  cursor: default; /* Or pointer if manualMode is intended */
+  text-shadow: none; /* Remove inherited shadow */
+}
+
+.focus-word {
+  display: inline-block; /* Ensure spans behave correctly */
+  margin-right: 0.5em; /* Space between words */
+  transition: filter 0.5s ease; /* Match default animationDuration */
+  will-change: filter; /* Optimize blur animation */
+}
+
+.focus-word:last-child {
+  margin-right: 0;
+}
+
+/* Manual mode allows hover */
+.focus-word.manual {
+  cursor: pointer;
+}
+
+/* Removed .focus-frame and .corner styles */
+
+/* Apply text shadow effect always */
+.focus-word {
+  /* Larger, more blurred Tiffany Blue text shadow */
+  text-shadow: 0 0 20px rgba(10, 186, 181, 0.9),
+               0 0 35px rgba(10, 186, 181, 0.7);
+  /* transition: text-shadow 0.3s ease; */ /* No transition needed */
+}

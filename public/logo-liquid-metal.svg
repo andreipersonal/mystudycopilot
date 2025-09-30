@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120">
+  <!-- StudyCopilot Logo - Optimized for liquid metal animation -->
+  <text x="60" y="80" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="#FFFFFF" style="filter: url(#metallic);">StudyCopilot</text>
+  
+  <!-- Filters for metallic effect -->
+  <defs>
+    <filter id="metallic" x="-10%" y="-10%" width="120%" height="120%">
+      <!-- Base metallic look -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feSpecularLighting in="blur" surfaceScale="5" specularConstant=".75" specularExponent="20" lighting-color="#FFFFFF" result="specular">
+        <fePointLight x="300" y="-50" z="100"/>
+      </feSpecularLighting>
+      <feComposite in="specular" in2="SourceAlpha" operator="in" result="specular2"/>
+      <feComposite in="SourceGraphic" in2="specular2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="metallic"/>
+      
+      <!-- Edge effect -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="edgeBlur"/>
+      
+      <!-- Pattern blur effect -->
+      <feTurbulence type="turbulence" baseFrequency="0.05" numOctaves="2" seed="0" result="turbulence"/>
+      <feDisplacementMap in="metallic" in2="turbulence" scale="5" xChannelSelector="R" yChannelSelector="G" result="displacedMetallic"/>
+      <feGaussianBlur in="displacedMetallic" stdDeviation="0.19" result="patternBlur"/>
+      
+      <!-- Final composition -->
+      <feComposite in="patternBlur" in2="edgeBlur" operator="over" result="final"/>
+    </filter>
+  </defs>
+</svg>

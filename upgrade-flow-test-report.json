@@ -1,0 +1,52 @@
+{
+  "timestamp": "2025-09-28T19:55:26.282Z",
+  "tests": [
+    {
+      "name": "Page Load",
+      "status": "passed",
+      "timestamp": "2025-09-28T19:55:33.244Z",
+      "duration": 5655
+    },
+    {
+      "name": "SubscriptionManager Button Detection",
+      "status": "failed",
+      "timestamp": "2025-09-28T19:55:33.819Z",
+      "duration": 574,
+      "error": "net::ERR_INVALID_RESPONSE at http://localhost:3000/profile"
+    },
+    {
+      "name": "TrialStatus Button Detection",
+      "status": "warning",
+      "timestamp": "2025-09-28T19:55:35.936Z",
+      "duration": 2116,
+      "error": "TrialStatus component not visible (user may not be in trial)"
+    },
+    {
+      "name": "Performance Metrics",
+      "status": "passed",
+      "timestamp": "2025-09-28T19:55:37.948Z",
+      "duration": 2011,
+      "metrics": {
+        "jsHeapUsedSize": 24106260,
+        "jsHeapTotalSize": 33554432,
+        "performanceEntries": 0
+      }
+    },
+    {
+      "name": "Analytics Tracking",
+      "status": "passed",
+      "timestamp": "2025-09-28T19:55:37.955Z",
+      "duration": 5,
+      "eventsFound": 0,
+      "hasConsoleLogging": true
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "passed": 3,
+    "failed": 1,
+    "warnings": 0,
+    "warning": null,
+    "successRate": "60.00"
+  }
+}

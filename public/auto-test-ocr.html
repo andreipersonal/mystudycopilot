@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto OCR Test</title>
+</head>
+<body>
+    <h1>Auto OCR Test</h1>
+    <div id="status">Testing OCR...</div>
+    <div id="result"></div>
+    
+    <script>
+        async function testOCR() {
+            const statusDiv = document.getElementById('status');
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                // Create a larger test image for better OCR
+                const canvas = document.createElement('canvas');
+                canvas.width = 800;
+                canvas.height = 400;
+                const ctx = canvas.getContext('2d');
+                
+                // Draw white background
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, 800, 400);
+                
+                // Draw black text in multiple sizes
+                ctx.fillStyle = 'black';
+                ctx.font = 'bold 48px Arial';
+                ctx.fillText('OCR TEST DOCUMENT', 50, 80);
+                
+                ctx.font = '32px Arial';
+                ctx.fillText('This is a sample text for OCR testing.', 50, 150);
+                
+                ctx.font = '24px Arial';
+                ctx.fillText('The quick brown fox jumps over the lazy dog.', 50, 200);
+                ctx.fillText('1234567890 !@#$%^&*() Testing numbers and symbols.', 50, 250);
+                
+                ctx.font = '20px Arial';
+                ctx.fillText('Multiple lines of text help improve OCR accuracy', 50, 300);
+                ctx.fillText('and provide better results for document processing.', 50, 330);
+                
+                // Convert to blob
+                const blob = await new Promise(resolve => {
+                    canvas.toBlob(resolve, 'image/png');
+                });
+                
+                // Create form data
+                const formData = new FormData();
+                formData.append('file', blob, 'test.png');
+                
+                statusDiv.textContent = 'Uploading test image...';
+                
+                // Send to OCR endpoint
+                const response = await fetch('http://localhost:3001/api/process-document', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                statusDiv.textContent = `Response status: ${response.status}`;
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    resultDiv.innerHTML = `<h3>✅ Success!</h3><pre>${JSON.stringify(result, null, 2)}</pre>`;
+                } else {
+                    const error = await response.text();
+                    resultDiv.innerHTML = `<h3>❌ Error (${response.status})</h3><pre>${error}</pre>`;
+                }
+                
+            } catch (error) {
+                statusDiv.textContent = 'Error occurred';
+                resultDiv.innerHTML = `<h3>❌ Exception</h3><pre>${error.message}</pre>`;
+            }
+        }
+        
+        // Auto-run test when page loads
+        window.addEventListener('load', testOCR);
+    </script>
+</body>
+</html>

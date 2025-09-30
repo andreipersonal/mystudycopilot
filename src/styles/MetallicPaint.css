@@ -1,0 +1,66 @@
+/* MetallicPaint effect styles */
+
+/* Base metallic effect */
+.metallic-paint {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Animation for the metallic paint ripple effect */
+@keyframes metallicRipple {
+  0% {
+    filter: url(#metallicPaint);
+    transform: scale(1.00);
+  }
+  50% {
+    filter: url(#metallicPaint);
+    transform: scale(1.02);
+  }
+  100% {
+    filter: url(#metallicPaint);
+    transform: scale(1.00);
+  }
+}
+
+/* Animation for the metallic highlight movement */
+@keyframes metallicHighlight {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Apply the animation to the SVG when hovered */
+.metallic-paint:hover .metallic-element {
+  animation: metallicRipple 4s infinite ease-in-out;
+}
+
+/* Enhance the metallic effect with a moving highlight */
+.metallic-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  animation: metallicHighlight 3s infinite linear;
+}
+
+/* Enhance the clip path transition */
+.metallic-clip-path {
+  transition: all 0.5s ease-in-out;
+}

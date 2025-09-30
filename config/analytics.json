@@ -1,0 +1,137 @@
+{
+  "platforms": {
+    "googleAnalytics": {
+      "enabled": true,
+      "trackingId": "GA_TRACKING_ID",
+      "events": [
+        "user_signup",
+        "subscription_start",
+        "subscription_cancel",
+        "feature_usage",
+        "study_session_complete",
+        "ai_conversation_start",
+        "file_upload",
+        "payment_success",
+        "payment_failed"
+      ],
+      "goals": [
+        "Free to paid conversion",
+        "Monthly active users",
+        "Session duration",
+        "Feature adoption rate"
+      ]
+    },
+    "mixpanel": {
+      "enabled": true,
+      "projectToken": "MIXPANEL_PROJECT_TOKEN",
+      "events": [
+        "User Registration",
+        "Subscription Created",
+        "Subscription Cancelled",
+        "Feature Used",
+        "Study Session",
+        "AI Query",
+        "File Uploaded",
+        "Payment Processed"
+      ],
+      "funnels": [
+        "Registration to First Use",
+        "Free Trial to Paid",
+        "Onboarding Completion",
+        "Feature Discovery"
+      ]
+    },
+    "stripe": {
+      "enabled": true,
+      "webhooks": [
+        "customer.subscription.created",
+        "customer.subscription.updated",
+        "customer.subscription.deleted",
+        "invoice.payment_succeeded",
+        "invoice.payment_failed",
+        "customer.created",
+        "customer.updated"
+      ],
+      "metrics": [
+        "Monthly Recurring Revenue (MRR)",
+        "Annual Recurring Revenue (ARR)",
+        "Customer Lifetime Value (CLV)",
+        "Churn Rate",
+        "Average Revenue Per User (ARPU)"
+      ]
+    },
+    "customMetrics": {
+      "enabled": true,
+      "kpis": [
+        {
+          "name": "Daily Active Users (DAU)",
+          "description": "Users who engage with the platform daily",
+          "calculation": "Unique users with activity in 24h period"
+        },
+        {
+          "name": "Monthly Active Users (MAU)",
+          "description": "Users who engage with the platform monthly",
+          "calculation": "Unique users with activity in 30-day period"
+        },
+        {
+          "name": "AI Conversations per User",
+          "description": "Average number of AI conversations per user",
+          "calculation": "Total AI conversations / Total active users"
+        },
+        {
+          "name": "Study Session Duration",
+          "description": "Average time spent in study sessions",
+          "calculation": "Total session time / Number of sessions"
+        },
+        {
+          "name": "Feature Adoption Rate",
+          "description": "Percentage of users using key features",
+          "calculation": "Users using feature / Total users"
+        },
+        {
+          "name": "Free to Paid Conversion Rate",
+          "description": "Percentage of free users who upgrade",
+          "calculation": "Paid conversions / Free user signups"
+        }
+      ]
+    }
+  },
+  "dashboards": {
+    "executive": {
+      "name": "Executive Dashboard",
+      "metrics": [
+        "Total Revenue",
+        "Monthly Recurring Revenue",
+        "User Growth Rate",
+        "Churn Rate",
+        "Customer Acquisition Cost",
+        "Customer Lifetime Value"
+      ],
+      "updateFrequency": "Daily"
+    },
+    "product": {
+      "name": "Product Dashboard",
+      "metrics": [
+        "Daily/Monthly Active Users",
+        "Feature Usage Statistics",
+        "User Engagement Metrics",
+        "Session Duration",
+        "Retention Rates",
+        "User Feedback Scores"
+      ],
+      "updateFrequency": "Real-time"
+    },
+    "marketing": {
+      "name": "Marketing Dashboard",
+      "metrics": [
+        "Traffic Sources",
+        "Conversion Rates by Channel",
+        "Cost per Acquisition",
+        "Return on Ad Spend",
+        "Lead Quality Scores",
+        "Campaign Performance"
+      ],
+      "updateFrequency": "Daily"
+    }
+  }
+}

@@ -1,0 +1,91 @@
+/* Custom styles for the liquid-metallic logo animation */
+
+@keyframes ripple {
+  0% {
+    filter: url(#liquidMetal);
+    letter-spacing: 0.5px;
+    transform: scale(1.00);
+  }
+  25% {
+    filter: url(#liquidMetal);
+    letter-spacing: 0.55px;
+    transform: scale(1.005);
+  }
+  50% {
+    filter: url(#liquidMetal);
+    letter-spacing: 0.6px;
+    transform: scale(1.01);
+  }
+  75% {
+    filter: url(#liquidMetal);
+    letter-spacing: 0.55px;
+    transform: scale(1.005);
+  }
+  100% {
+    filter: url(#liquidMetal);
+    letter-spacing: 0.5px;
+    transform: scale(1.00);
+  }
+}
+
+.liquid-metal-text {
+  font-family: 'Arial', sans-serif;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: all 0.3s ease;
+  /* Removed white text shadow outline for cleaner appearance */
+  text-shadow: 
+    0 1px 2px rgba(0,0,0,0.9),
+    0 0 4px rgba(0,0,0,0.8),
+    0 0 5px #0ABAB5,
+    0 0 8px #0ABAB5;
+}
+
+.liquid-metal-container {
+  position: relative;
+  overflow: visible;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: fit-content;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+/* Hover effect to trigger the liquid metal animation */
+.liquid-metal-text:hover,
+.liquid-metal-container:hover .liquid-metal-text {
+  animation: ripple 8s infinite ease-in-out;
+}
+
+/* Removed shine effect to eliminate invisible box */
+
+/* Removed secondary reflection effect to eliminate invisible box */
+/* The following code was causing syntax errors and has been commented out
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.1) 0%,
+    rgba(255,255,255,0) 60%
+  );
+  pointer-events: none;
+  opacity: 0.5;
+  animation: pulse 6s infinite ease-in-out;
+*/
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+}

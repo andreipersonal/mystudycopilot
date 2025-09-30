@@ -1,0 +1,120 @@
+{
+  "direct": {
+    "quizlet": {
+      "name": "Quizlet",
+      "strengths": [
+        "Large user base",
+        "Strong brand recognition",
+        "Extensive content library",
+        "Mobile app popularity"
+      ],
+      "weaknesses": [
+        "Limited AI capabilities",
+        "Basic analytics",
+        "Outdated interface",
+        "Limited personalization"
+      ],
+      "pricing": {
+        "free": "Limited features",
+        "plus": "$7.99/month",
+        "go": "$3.99/month (students)"
+      },
+      "marketShare": "High",
+      "differentiators": [
+        "Advanced AI tutoring",
+        "Personalized study plans",
+        "Real-time collaboration",
+        "Better analytics"
+      ]
+    },
+    "coursehero": {
+      "name": "Course Hero",
+      "strengths": [
+        "Extensive document library",
+        "Tutoring services",
+        "University partnerships",
+        "Strong SEO presence"
+      ],
+      "weaknesses": [
+        "Expensive pricing",
+        "Limited AI features",
+        "Poor user experience",
+        "Subscription-heavy model"
+      ],
+      "pricing": {
+        "basic": "$9.95/month",
+        "premier": "$19.95/month"
+      },
+      "marketShare": "Medium",
+      "differentiators": [
+        "Better AI integration",
+        "More affordable pricing",
+        "Modern interface",
+        "Collaborative features"
+      ]
+    },
+    "chegg": {
+      "name": "Chegg",
+      "strengths": [
+        "Comprehensive services",
+        "Textbook rentals",
+        "Tutoring network",
+        "Strong financials"
+      ],
+      "weaknesses": [
+        "Expensive pricing",
+        "Academic integrity concerns",
+        "Limited innovation",
+        "Poor customer service"
+      ],
+      "pricing": {
+        "study": "$14.95/month",
+        "writing": "$9.95/month",
+        "math": "$16.95/month"
+      },
+      "marketShare": "High",
+      "differentiators": [
+        "Ethical AI assistance",
+        "Better pricing",
+        "Focus on learning vs answers",
+        "Modern technology"
+      ]
+    }
+  },
+  "indirect": {
+    "khanAcademy": {
+      "name": "Khan Academy",
+      "type": "Free educational platform",
+      "strengths": [
+        "Free",
+        "High quality content",
+        "Gamification"
+      ],
+      "weaknesses": [
+        "Limited personalization",
+        "No AI tutoring"
+      ],
+      "differentiators": [
+        "AI-powered personalization",
+        "Collaborative features"
+      ]
+    },
+    "duolingo": {
+      "name": "Duolingo",
+      "type": "Language learning",
+      "strengths": [
+        "Gamification",
+        "Mobile-first",
+        "AI features"
+      ],
+      "weaknesses": [
+        "Limited to languages",
+        "Shallow learning"
+      ],
+      "differentiators": [
+        "Broader subject coverage",
+        "Deeper learning"
+      ]
+    }
+  }
+}

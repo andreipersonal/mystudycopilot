@@ -1,0 +1,52 @@
+{
+  "domain": "mystudycopilot.com",
+  "platform": "vercel",
+  "timestamp": "2025-09-30T20:50:35.905Z",
+  "dns": {
+    "totalRecords": 4,
+    "propagatedRecords": 0,
+    "records": [
+      {
+        "type": "A",
+        "name": "mystudycopilot.com",
+        "expected": "76.76.19.19",
+        "resolved": false
+      },
+      {
+        "type": "CNAME",
+        "name": "www.mystudycopilot.com",
+        "expected": "cname.vercel-dns.com",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "mystudycopilot.com",
+        "expected": "v=spf1 include:_spf.google.com ~all",
+        "resolved": false
+      },
+      {
+        "type": "TXT",
+        "name": "_dmarc.mystudycopilot.com",
+        "expected": "v=DMARC1; p=quarantine; rua=mailto:dmarc@mystudycopilot.com",
+        "resolved": false
+      }
+    ]
+  },
+  "ssl": {
+    "valid": false,
+    "checked": true
+  },
+  "errors": [
+    "Domain setup failed: Command failed: vercel --version\n'vercel' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+  ],
+  "warnings": [
+    "Domain does not resolve yet (this is normal for new domains)",
+    "Domain may not be registered or not responding",
+    "A record not found for mystudycopilot.com",
+    "CNAME record not found for www.mystudycopilot.com",
+    "TXT record not found for mystudycopilot.com",
+    "TXT record not found for _dmarc.mystudycopilot.com",
+    "Domain not found - SSL certificate not yet available"
+  ],
+  "status": "NEEDS_ATTENTION"
+}

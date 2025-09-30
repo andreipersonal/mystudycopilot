@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Test</title>
+</head>
+<body>
+    <h1>OCR Test</h1>
+    <form id="ocrForm" enctype="multipart/form-data">
+        <input type="file" id="fileInput" accept="image/*" required>
+        <button type="submit">Test OCR</button>
+    </form>
+    <div id="results"></div>
+
+    <script>
+        document.getElementById('ocrForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('fileInput');
+            const resultsDiv = document.getElementById('results');
+            
+            if (!fileInput.files[0]) {
+                resultsDiv.innerHTML = '<p style="color: red;">Please select a file</p>';
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+            
+            resultsDiv.innerHTML = '<p>Processing...</p>';
+            
+            try {
+                const response = await fetch('http://localhost:3001/api/process-document', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                console.log('Response status:', response.status);
+                console.log('Response headers:', Object.fromEntries(response.headers.entries()));
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    console.log('Full response:', result);
+                    
+                    const extractedText = result.documentContext || result.text || '';
+                    resultsDiv.innerHTML = `
+                        <h3>✅ OCR Success!</h3>
+                        <p><strong>Extracted text:</strong> ${extractedText || 'No text extracted'}</p>
+                        <p><strong>Metadata:</strong> ${JSON.stringify(result.metadata || {}, null, 2)}</p>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    `;
+                } else {
+                    const errorText = await response.text();
+                    console.error('OCR failed:', response.status, response.statusText);
+                    console.error('Error details:', errorText);
+                    resultsDiv.innerHTML = `
+                        <h3 style="color: red;">❌ OCR Failed</h3>
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                        <p><strong>Error:</strong> ${errorText}</p>
+                    `;
+                }
+            } catch (error) {
+                console.error('Request failed:', error);
+                resultsDiv.innerHTML = `
+                    <h3 style="color: red;">❌ Request Failed</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

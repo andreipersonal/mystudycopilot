@@ -1,0 +1,18 @@
+This is a test document for upload functionality testing.
+
+It contains multiple paragraphs to simulate a real document that users might upload to StudyCopilot.
+
+The document includes various types of content:
+- Plain text paragraphs
+- Lists and bullet points
+- Different sentence structures
+
+This content will be used to test the file upload and processing features of the application.
+
+Key concepts covered:
+1. Machine Learning fundamentals
+2. Data preprocessing techniques
+3. Model evaluation metrics
+4. Cross-validation methods
+
+The application should be able to process this content and generate appropriate study materials like flashcards, quizzes, and tests based on the selected processing options.
